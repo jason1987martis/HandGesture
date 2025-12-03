@@ -18,11 +18,11 @@ def build_lstm_classifier(
     model = Sequential(
         [
             Masking(mask_value=0.0, input_shape=(timesteps, feature_dim)),
-            LSTM(64, return_sequences=True),
+            LSTM(64, return_sequences=True, activation="relu"),
             Dropout(dropout),
-            LSTM(128, return_sequences=True),
+            LSTM(128, return_sequences=True, activation="relu"),
             Dropout(dropout),
-            LSTM(64),
+            LSTM(64, activation="relu"),
             Dense(64, activation="relu"),
             Dropout(dropout),
             Dense(32, activation="relu"),
