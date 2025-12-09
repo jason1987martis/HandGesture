@@ -19,7 +19,11 @@ or
 Use dataset images
 ```
 
-### 2) Build feature dataset
+### 2) Dataset
+
+We use the CreativeSenz3D dataset for our usecase here. The dataset can be downloaded <a href="https://lttm.dei.unipd.it/downloads/gesture/senz3d/data/senz3d_dataset.zip">here</a>.
+
+### 3) Build feature dataset
 Organize data as `data/raw/<class_name>/*.png` (or jpg). Then:
 ```
 python -m src.pipeline.build_dataset \
@@ -32,7 +36,7 @@ python -m src.pipeline.build_dataset \
 ```
 Outputs `data/features_vgg16.npz` and `data/features_vgg16.labels.json`.
 
-### 3) Train transfer-learning classifier head (optional)
+### 4) Train transfer-learning classifier head (optional)
 Fine-tune a softmax head over the chosen extractor:
 ```
 python train/train_feature_extractors.py \
@@ -43,7 +47,7 @@ python train/train_feature_extractors.py \
   --output models/tl_classifier.h5
 ```
 
-### 4) Train LSTM sequence model
+### 5) Train LSTM sequence model
 ```
 python train/train_lstm.py \
   --data data/features_vgg16.npz \
@@ -53,7 +57,7 @@ python train/train_lstm.py \
 ```
 Keep the accompanying `*.labels.json` next to the LSTM model for readable labels.
 
-### 5) Run inference
+### 6) Run inference
 ```
 python main.py \
   --extractor vgg16 \
